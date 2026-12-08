@@ -1,13 +1,21 @@
 # cinematic-scroll-sites
 
-**A Claude skill for building "websites in 2027": cinematic sites where one continuous camera
-journey scrubs frame by frame as you scroll.** Pinned chapters, huge display type, blur and mask
-reveals, technical HUD readouts, a hover showroom and a spec sheet. The engine is 5 KB with zero
-dependencies.
+**A Claude Code skill that builds Apple-style cinematic scroll websites: one continuous camera
+journey scrubs frame by frame as you scroll.** Scroll-driven video, scrollytelling chapters with huge
+display type, blur and mask reveals, HUD readouts, a hover showroom and a spec sheet, the
+"websites in 2027" look from the viral reels. The footage comes from AI video (Veo, Gemini, Kling,
+Runway), a procedural canvas scene, or your own clips. The engine is 5 KB with zero dependencies,
+for plain HTML, Next.js, React, Astro or Vue.
+
+[![Claude Code skill](https://img.shields.io/badge/Claude_Code-skill-d97757)](#install)
+[![Agent Skills SKILL.md](https://img.shields.io/badge/Agent_Skills-SKILL.md-555)](SKILL.md)
+[![Zero dependencies](https://img.shields.io/badge/engine-5_KB,_0_deps-2ea44f)](assets/template/cinematic-scroll.js)
+[![MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 [![Scrolling through a site built with this skill: a night aerial of Lahore dives into a server hall, a glowing chip and a floating phone, while huge chapter titles fade in](docs/demo.webp)](https://github.com/SyedBahjat/cinematic-scroll-sites/releases/download/v1.0.0/cinematic-scroll-demo-1080p.mp4)
 
-<p align="center"><b><a href="https://github.com/SyedBahjat/cinematic-scroll-sites/releases/download/v1.0.0/cinematic-scroll-demo-1080p.mp4">▶ Watch the full 30 s demo in 1080p</a></b> · live: <a href="https://muhammadbahjat.com/cinematic">muhammadbahjat.com/cinematic</a></p>
+<p align="center"><b><a href="https://github.com/SyedBahjat/cinematic-scroll-sites/releases/download/v1.0.0/cinematic-scroll-demo-1080p.mp4">▶ Watch the full 30 s demo in 1080p</a></b> · live: <a href="https://muhammadbahjat.com/cinematic">muhammadbahjat.com/cinematic</a><br>
+<sub>If it saves you a week of scroll-animation work, a ⭐ helps other people find it.</sub></p>
 
 | | |
 |---|---|
@@ -97,6 +105,28 @@ coarse to fine (every 32nd frame first), so scrubbing works almost immediately. 
 stacked `<article>`s that receive `--cp`, `--in` and `--out` CSS variables, and all motion is CSS
 (`transform`, `opacity`, `filter`, `clip-path`). Reduced motion cuts between chapter stills instead of
 scrubbing, and keyboard focus scrolls the story to the focused chapter.
+
+## FAQ
+
+**How do I make an Apple-style scroll video website?** Install the skill and ask Claude for one.
+It plans the camera journey, gets the footage (AI video, procedural or yours), upscales it, turns it
+into a WebP image sequence and builds the page with a scroll-scrubbed canvas, the same technique
+Apple product pages use.
+
+**Is this GSAP ScrollTrigger?** No. It replaces the usual GSAP ScrollTrigger image-sequence setup
+with a 5 KB dependency-free engine: coarse-to-fine frame loading, inertia, pinned chapters driven by
+CSS variables, mobile frame sets and reduced-motion support built in. GSAP still works alongside it.
+
+**Do I need to pay for AI video?** No. Route B draws the journey procedurally on a canvas, and
+route C uses your own footage. With route A, Claude writes the prompts and you choose whether it
+calls the API (one paid attempt per clip, never retried automatically).
+
+**Does it work with Cursor, Codex or Gemini CLI?** Yes. It's a standard `SKILL.md`; see
+[Install](#install).
+
+**Is it accessible and fast?** Reduced motion swaps scrubbing for cuts between key frames, keyboard
+focus jumps to the right chapter, frames load coarse-to-fine with a separate phone set, and the
+verification step fails on horizontal overflow, console errors or missing frames.
 
 ## Credits
 Inspired by the "Websites in 2027" reel series (Instagram, itsbrandonwebdev). This repo borrows the
