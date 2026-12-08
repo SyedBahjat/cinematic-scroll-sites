@@ -5,7 +5,9 @@ journey scrubs frame by frame as you scroll.** Pinned chapters, huge display typ
 reveals, technical HUD readouts, a hover showroom and a spec sheet. The engine is 5 KB with zero
 dependencies.
 
-![Hero chapter: "AI that ships." over a night aerial of Lahore](docs/demo-hero.jpg)
+[![Scrolling through a site built with this skill: a night aerial of Lahore dives into a server hall, a glowing chip and a floating phone, while huge chapter titles fade in](docs/demo.webp)](https://github.com/SyedBahjat/cinematic-scroll-sites/releases/download/v1.0.0/cinematic-scroll-demo-1080p.mp4)
+
+<p align="center"><b><a href="https://github.com/SyedBahjat/cinematic-scroll-sites/releases/download/v1.0.0/cinematic-scroll-demo-1080p.mp4">▶ Watch the full 30 s demo in 1080p</a></b> · live: <a href="https://muhammadbahjat.com/cinematic">muhammadbahjat.com/cinematic</a></p>
 
 | | |
 |---|---|
@@ -74,8 +76,10 @@ scripts/
   generate-video.py               one guarded Gemini video generation (never spends twice)
   last-frame.sh                   last frame of a clip → start image of the next (seamless chain)
   join-clips.sh                   join clips: hard cut or crossfade
+  upscale.sh                      2x AI upscale (Real-ESRGAN, local) so 720p AI video stays crisp
   extract-frames.sh               video → desktop and mobile WebP frame sets + manifest
   shoot.mjs                       Playwright screenshots through every stage and section
+  record.mjs                      smooth 1080p scroll-through video of the finished site
 assets/template/                  complete working page: engine, CSS, design system, route B scene
 ```
 

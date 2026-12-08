@@ -62,8 +62,12 @@ Route C: `references/route-c-own-footage.md`. Then, for A and C:
 scripts/last-frame.sh clip3.mp4 clip3-last.jpg            # start image for the next clip (seamless chain)
 scripts/join-clips.sh a.mp4 clip1.mp4 clip2.mp4           # continuous clips: hard cut
 scripts/join-clips.sh journey.mp4 --fade 1.2 a.mp4 clip3.mp4  # scene change: crossfade
-scripts/extract-frames.sh journey.mp4 public/frames 12    # → d/ (desktop) m/ (mobile) poster manifest.json
+scripts/upscale.sh journey.mp4 journey-2x.mp4               # 720p AI video → 2560 px, local Real-ESRGAN, ~2 min
+scripts/extract-frames.sh journey-2x.mp4 public/frames 12 2560 1280  # → d/ m/ poster manifest.json
 ```
+
+Always upscale AI footage (it is 720p): scrubbed frames are seen as stills, so softness shows. If
+Real-ESRGAN can't be installed, skip it and use the default widths; say so to the user.
 
 Then **look at the footage** before writing copy: make a contact sheet
 (`ffmpeg -i journey.mp4 -vf "fps=0.5,scale=320:-1,tile=5x5" -frames:v 1 sheet.jpg`) and map
@@ -95,6 +99,7 @@ In an existing framework app, mount it as its own route and leave the rest of th
 node scripts/shoot.mjs http://localhost:3000/ shots/desk 1440 900
 node scripts/shoot.mjs http://localhost:3000/ shots/phone 390 844
 node scripts/shoot.mjs http://localhost:3000/ shots/rm 1440 900 --reduce
+node scripts/record.mjs http://localhost:3000/ demo.mp4 30   # optional: smooth 1080p scroll-through to share
 ```
 
 Open the screenshots and check every one: type legible over footage (add or move the
