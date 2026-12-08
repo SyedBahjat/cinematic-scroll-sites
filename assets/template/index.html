@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nocturne — Infrastructure that works the night shift</title>
+  <meta name="description" content="A cinematic scroll-driven site built with the cinematic-scroll-sites skill." />
+  <meta name="theme-color" content="#050506" />
+  <!-- Two families: a wide heavy grotesk for display, a mono for HUD. Self-host in production. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="cinematic-scroll.css" />
+  <link rel="stylesheet" href="site.css" />
+  <!-- ROUTE A / C (footage): preload the first frame so the hero paints instantly -->
+  <!-- <link rel="preload" as="image" href="frames/d/f_0001.webp" fetchpriority="high" /> -->
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="cine">
+  <header class="cine-bar">
+    <a href="#top" class="cine-bar__mark" aria-label="Nocturne, top">NOCTURNE<span aria-hidden>/</span></a>
+    <p class="cine-bar__coords" aria-hidden>51.5072° N · 0.1276° W — London</p>
+    <nav aria-label="Sections" class="cine-bar__nav">
+      <a href="#work">Work</a>
+      <a href="#spec">Spec</a>
+      <a href="#contact">Contact</a>
+      <a href="#contact" class="cine-bar__cta">Talk to us</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!--
+      THE STAGE. Pick one source:
+        Footage (route A / C):  data-frames="frames/d/f_{i}.webp" data-frames-mobile="frames/m/f_{i}.webp" data-count="N"
+        Procedural (route B):   data-scene="descent"   (see scenes/descent.js)
+      --cs-length = how many viewport-heights of scroll the whole journey takes (≈ frames / 50).
+    -->
+    <section id="top" class="cs-stage" data-cinematic data-scene="descent"
+             style="--cs-length: 9" aria-label="The Nocturne story">
+      <div class="cs-sticky">
+        <canvas class="cs-canvas" aria-hidden="true"></canvas>
+        <div class="cs-veil" aria-hidden="true"></div>
+
+        <!-- Chapter 1 · HERO: huge display type, one-line promise, scroll cue -->
+        <article class="cs-chapter cine-ch cine-ch--hero" data-from="0" data-to=".2">
+          <p class="cine-kicker fx-rise">Nocturne — Night-shift infrastructure</p>
+          <h1 class="cine-display fx-zoom">Own<br />the night.</h1>
+          <p class="cine-lede fx-rise">Servers that page nobody. Pipelines that finish before sunrise.</p>
+          <p class="cine-scrollcue" aria-hidden="true">Scroll to descend</p>
+        </article>
+
+        <!-- Chapter 2 · PROOF: number-led headline + two short paragraphs -->
+        <article class="cs-chapter cine-ch" data-from=".26" data-to=".48">
+          <p class="cine-kicker fx-mask">01 — Throughput</p>
+          <h2 class="cine-display cine-display--md fx-rise">4.2 billion<br />jobs a night.</h2>
+          <div class="cine-copy fx-stagger">
+            <p style="--i:0">Every batch, queue and cron in one schedule you can read.</p>
+            <p style="--i:1">Retries, backfills and alerts built in, not bolted on.</p>
+          </div>
+        </article>
+
+        <!-- Chapter 3 · STATEMENT: centred focus-pull line ("We don't rent cars. We hand you the city.") -->
+        <article class="cs-chapter cine-ch cine-ch--center" data-from=".48" data-to=".6" data-fade=".35">
+          <p class="cine-statement fx-blur">We don't sell uptime.<br />We hand you your evenings back.</p>
+        </article>
+
+        <!-- Chapter 4 · PROOF, mirrored to the right for rhythm -->
+        <article class="cs-chapter cine-ch cine-ch--right" data-from=".6" data-to=".82">
+          <p class="cine-kicker fx-mask">02 — Cost</p>
+          <h2 class="cine-display cine-display--md fx-rise">−61%<br />compute.</h2>
+          <div class="cine-copy fx-stagger">
+            <p style="--i:0">Idle capacity sleeps. Hot paths get the fast machines.</p>
+            <p style="--i:1"><a href="#work" class="cine-link">See it running <span aria-hidden="true">↓</span></a></p>
+          </div>
+        </article>
+
+        <!-- Chapter 5 · ARRIVAL: the last chapter stays on screen until the stage scrolls away -->
+        <article class="cs-chapter cine-ch cine-ch--center" data-from=".86" data-to="1">
+          <h2 class="cine-display cine-display--md fx-zoom" style="text-align:center">Arrive<br />rested.</h2>
+        </article>
+
+        <!-- HUD: tiny technical readouts tied to scroll. data-map="from,to" over data-range="p0,p1" -->
+        <div class="cine-hud" aria-hidden="true">
+          <span class="cs-hud">Frame<span class="cs-hud__value" data-hud="frame" data-pad="3">001</span></span>
+          <span class="cs-hud cine-hud__alt">Altitude m<span class="cs-hud__value" data-hud="map" data-map="1400,30" data-range="0,.28">1400</span></span>
+          <span class="cs-hud cine-hud__calls">Jobs / s<span class="cs-hud__value" data-hud="map" data-map="0,48000" data-range=".3,.5">0</span></span>
+          <span class="cs-hud cine-hud__cost">Compute %<span class="cs-hud__value" data-hud="map" data-map="100,39" data-range=".62,.78">100</span></span>
+        </div>
+        <div class="cs-rail" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- SHOWROOM: list on the left, featured panel on the right, hover/focus/click swaps -->
+    <section id="work" class="cine-showroom" aria-labelledby="work-title" data-showroom>
+      <div class="cine-showroom__list">
+        <p class="cine-kicker">The fleet</p>
+        <h2 id="work-title" class="cine-h2">Four engines.<br />One night shift.</h2>
+        <ul>
+          <li><button type="button" class="cine-showroom__item" data-show="queue" aria-controls="p-queue"><span class="cine-showroom__n">01</span><span class="cine-showroom__name">Queue</span><span class="cine-showroom__kicker">Scheduling</span></button></li>
+          <li><button type="button" class="cine-showroom__item" data-show="vault" aria-controls="p-vault"><span class="cine-showroom__n">02</span><span class="cine-showroom__name">Vault</span><span class="cine-showroom__kicker">Storage</span></button></li>
+          <li><button type="button" class="cine-showroom__item" data-show="pulse" aria-controls="p-pulse"><span class="cine-showroom__n">03</span><span class="cine-showroom__name">Pulse</span><span class="cine-showroom__kicker">Alerting</span></button></li>
+          <li><button type="button" class="cine-showroom__item" data-show="ledger" aria-controls="p-ledger"><span class="cine-showroom__n">04</span><span class="cine-showroom__name">Ledger</span><span class="cine-showroom__kicker">Cost</span></button></li>
+        </ul>
+      </div>
+      <div class="cine-showroom__stage">
+        <div class="cine-showroom__light" aria-hidden="true"></div>
+        <figure id="p-queue" class="cine-showroom__panel" data-panel="queue"><div class="ph" style="--ph:#ffb547" role="img" aria-label="Queue product shot">Queue</div><figcaption><p class="cine-showroom__line">Every job, one timeline. Drag to reschedule, click to replay.</p><p class="cine-showroom__links"><a class="cine-link" href="#contact">Book a demo →</a></p></figcaption></figure>
+        <figure id="p-vault" class="cine-showroom__panel" data-panel="vault"><div class="ph" style="--ph:#6aa8ff" role="img" aria-label="Vault product shot">Vault</div><figcaption><p class="cine-showroom__line">Snapshots every hour, restores in seconds.</p><p class="cine-showroom__links"><a class="cine-link" href="#contact">Book a demo →</a></p></figcaption></figure>
+        <figure id="p-pulse" class="cine-showroom__panel" data-panel="pulse"><div class="ph" style="--ph:#ff5a3c" role="img" aria-label="Pulse product shot">Pulse</div><figcaption><p class="cine-showroom__line">Pages a human only when a human can help.</p><p class="cine-showroom__links"><a class="cine-link" href="#contact">Book a demo →</a></p></figcaption></figure>
+        <figure id="p-ledger" class="cine-showroom__panel" data-panel="ledger"><div class="ph" style="--ph:#3ddc97" role="img" aria-label="Ledger product shot">Ledger</div><figcaption><p class="cine-showroom__line">Know what tonight will cost before it runs.</p><p class="cine-showroom__links"><a class="cine-link" href="#contact">Book a demo →</a></p></figcaption></figure>
+      </div>
+    </section>
+
+    <!-- SPEC SHEET: hairline rows, mono labels, display names -->
+    <section id="spec" class="cine-spec" aria-labelledby="spec-title">
+      <div class="cine-spec__head">
+        <p class="cine-kicker">Spec sheet</p>
+        <h2 id="spec-title" class="cine-h2">Built for 3am.</h2>
+      </div>
+      <ol class="cine-spec__rows">
+        <li class="cine-spec__row"><span class="cine-spec__period">Latency</span><span class="cine-spec__co">12 ms</span><span class="cine-spec__title">p99 dispatch</span><span class="cine-spec__sum">From trigger to running container, measured across 30 regions.</span></li>
+        <li class="cine-spec__row"><span class="cine-spec__period">Recovery</span><span class="cine-spec__co">0 pages</span><span class="cine-spec__title">median per week</span><span class="cine-spec__sum">Retries and backfills resolve before anyone is woken up.</span></li>
+        <li class="cine-spec__row"><span class="cine-spec__period">Regions</span><span class="cine-spec__co">30</span><span class="cine-spec__title">and counting</span><span class="cine-spec__sum">Jobs follow the cheapest power, the night side of the planet.</span></li>
+      </ol>
+    </section>
+
+    <!-- FINALE: CTA. For footage, make this a second short stage (data-start) on the journey's last shot. -->
+    <section id="contact" class="cine-spec" aria-labelledby="contact-title" style="text-align:center">
+      <p class="cine-kicker">Ready when you are</p>
+      <h2 id="contact-title" class="cine-display cine-display--md">Sleep<br />on it.</h2>
+      <p class="cine-actions" style="justify-content:center">
+        <a href="mailto:hello@example.com" class="cine-btn">Start a night shift <span aria-hidden="true">→</span></a>
+      </p>
+    </section>
+  </main>
+</div>
+
+<script type="module">
+  import { mountAll } from './cinematic-scroll.js';
+  import './scenes/descent.js'; // route B only; delete for footage
+  mountAll();
+</script>
+</body>
+</html>
